@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProRedeem - Free BGMI & Free Fire Redeem Codes</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Automated Festive Background Canvas -->
+  <canvas id="festiveCanvas" aria-hidden="true"></canvas>
+
+  <!-- Automated Festive Top Banner -->
+  <div id="festiveBanner" class="festive-banner hidden">
+    <span id="festiveIcon">✨</span>
+    <span id="festiveText">Festive Season Special!</span>
+    <span id="festiveBadge" class="festive-pill">SPECIAL</span>
+  </div>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="logo-icon">🎁</span>
+        <span class="logo-text">Pro<span>Redeem</span></span>
+      </div>
+      <div class="nav-badge">Limited Time Drop</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner with Premium Countdown Box -->
+    <section class="hero">
+      <div class="giveaway-countdown" id="giveawayCountdown">
+        <div class="countdown-heading">
+          <span>⏳</span> Giveaway Ends on 30 December (11:59 PM)
+        </div>
+        <div class="countdown-boxes">
+          <div class="time-box">
+            <span class="time-num" id="cd-days">00</span>
+            <span class="time-label">DAYS</span>
+          </div>
+          <span class="time-colon">:</span>
+          <div class="time-box">
+            <span class="time-num" id="cd-hours">00</span>
+            <span class="time-label">HOURS</span>
+          </div>
+          <span class="time-colon">:</span>
+          <div class="time-box">
+            <span class="time-num" id="cd-mins">00</span>
+            <span class="time-label">MINS</span>
+          </div>
+          <span class="time-colon">:</span>
+          <div class="time-box">
+            <span class="time-num" id="cd-secs">00</span>
+            <span class="time-label">SECS</span>
+          </div>
+        </div>
+      </div>
+
+      <h1>Unlock Free <span>Redeem Codes</span></h1>
+      <p>Apna game select karein, email enter karein aur aaj ka active redeem code unlock karke video guide dekhein. Koi login ya password nahi!</p>
+    </section>
+
+    <!-- Step 1: Game Selector Tabs -->
+    <section class="card game-selector-card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <h2>Select Game</h2>
+      </div>
+      <div class="game-tabs">
+        <button class="game-tab active" data-game="bgmi" onclick="switchGame('bgmi')">
+          <div class="game-icon-wrap">
+            <img src="images/bgmi.jpg" alt="BGMI" class="game-icon-img" />
+          </div>
+          <div class="game-tab-info">
+            <strong>BGMI</strong>
+            <small>Free Redeem Code</small>
+          </div>
+        </button>
+        <button class="game-tab" data-game="freefire" onclick="switchGame('freefire')">
+          <div class="game-icon-wrap">
+            <img src="images/freefire.jpg" alt="Free Fire" class="game-icon-img" />
+          </div>
+          <div class="game-tab-info">
+            <strong>Free Fire</strong>
+            <small>Free Redeem Code</small>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Single YouTube Video Showcase + Compact Pill Redeem Code Row -->
+    <section class="card showcase-card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <h2 id="showcase-heading">Today's BGMI Redeem Drop</h2>
+      </div>
+
+      <!-- Single YouTube Video Box (YouTube IFrame API Target) -->
+      <div class="video-box" id="videoBox">
+        <div class="video-placeholder" id="videoPlaceholder">
+          <div class="play-icon-circle">🔒</div>
+          <p id="videoPlaceholderText">Claim button par click karte hi yahan video play hoga</p>
+        </div>
+        <div id="youtubePlayer" class="hidden"></div>
+      </div>
+
+      <!-- Compact Pill-Style Half Redeem Code -->
+      <div class="code-pills-row">
+        <div class="stat-pill">
+          <span class="pill-label">Code:</span>
+          <span class="pill-value" id="partialCodeDisplay">BGMI-9X4K-****-****</span>
+        </div>
+        <div class="stat-pill stat-pill-sub">
+          <span class="pill-value">🔥 Only 2 Codes Remaining — Ending Soon</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Enter Email & Claim -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <h2>Enter Email to Unlock</h2>
+      </div>
+      <div class="uid-box">
+        <div class="uid-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+        <input
+          type="email"
+          id="userEmail"
+          placeholder="Enter your Email address"
+          autocomplete="email"
+        />
+      </div>
+      <p id="email-error" class="error-text"></p>
+      <p id="email-success" class="success-text"></p>
+
+      <div class="buy-bar">
+        <div class="selected-summary">
+          <small>Selected Drop</small>
+          <div id="selectedGameText">BGMI Free Redeem Code</div>
+        </div>
+        <button id="claimBtn" class="buy-btn" onclick="handleClaimCode()">
+          Claim Your Free Redeem Code →
+        </button>
+      </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+      <h2 class="section-title">Why Gamers Check Us Daily?</h2>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="rgba(255, 165, 0, 0.14)" />
+              <path d="M26 10L14 26H24L22 38L34 22H24L26 10Z" fill="#FFA502" />
+            </svg>
+          </div>
+          <h3>Daily Fresh Drops</h3>
+          <p>Har roz BGMI aur Free Fire ke limited active codes update hote hain.</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="rgba(46, 213, 115, 0.14)" />
+              <path d="M24 10L12 15V24C12 31.5 17.2 38.2 24 40C30.8 38.2 36 31.5 36 24V15L24 10Z" fill="#2ED573" />
+              <path d="M19 24L22.5 27.5L29.5 20.5" stroke="#0B0E14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>No Login Required</h3>
+          <p>Game password ya ID login bilkul nahi chahiye. Sirf email se access karein.</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="rgba(55, 66, 250, 0.18)" />
+              <rect x="12" y="16" width="24" height="16" rx="4" fill="#5352ED" />
+              <circle cx="24" cy="24" r="4" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <h3>Free Access</h3>
+          <p>30 December tak free redeem code drops mil rahe hain.</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="rgba(255, 71, 87, 0.14)" />
+              <path d="M24 12C17.4 12 12 16.9 12 23C12 25.6 13 28 14.7 29.8L13 36L19.6 33.9C21 34.3 22.5 34.5 24 34.5C30.6 34.5 36 29.6 36 23.5C36 17.4 30.6 12 24 12Z" fill="#FF4757" />
+              <circle cx="19" cy="23.5" r="1.8" fill="#fff" />
+              <circle cx="24" cy="23.5" r="1.8" fill="#fff" />
+              <circle cx="29" cy="23.5" r="1.8" fill="#fff" />
+            </svg>
+          </div>
+          <h3>Video Guide Included</h3>
+          <p>Step-by-step video se turant samajh aa jata hai ki code kaise redeem karein.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Updated Hinglish Testimonials -->
+    <section class="testimonials-section">
+      <h2 class="section-title">Recent Lucky Claimers</h2>
+      <div class="testimonials-grid">
+
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-user">
+              <div class="avatar">R</div>
+              <div>
+                <strong>Rahul Verma</strong>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <span class="testi-time">8 min ago</span>
+          </div>
+          <p class="testi-msg">"Bhai BGMI wala half code dekh kar try kiya, email dala aur video se poora 16-digit code mil gaya! Ekdum working tha."</p>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-user">
+              <div class="avatar">A</div>
+              <div>
+                <strong>Aman Shaikh</strong>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <span class="testi-time">25 min ago</span>
+          </div>
+          <p class="testi-msg">"Free Fire ka redeem code pehli baar bina kisi fake survey ke mila. Email dalte hi video open ho gaya!"</p>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-user">
+              <div class="avatar">V</div>
+              <div>
+                <strong>Vicky Patil</strong>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <span class="testi-time">1 hour ago</span>
+          </div>
+          <p class="testi-msg">"30 December se pehle sab dost log check kar lo, mera code successfully redeem ho gaya. Thank you bhai!"</p>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-user">
+              <div class="avatar">S</div>
+              <div>
+                <strong>Sahil Khan</strong>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <span class="testi-time">2 hours ago</span>
+          </div>
+          <p class="testi-msg">"Direct email dalkar video play ho gaya aur pura code samajh aa gaya. Koi login jhanjhat nahi, full genuine hai."</p>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-user">
+              <div class="avatar">K</div>
+              <div>
+                <strong>Karan Joshi</strong>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <span class="testi-time">4 hours ago</span>
+          </div>
+          <p class="testi-msg">"Best redeem drop site! Main kal bhi wapas aaya tha naye code ke liye, aaj Free Fire wala mil gaya."</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="footerYear">2026</span> ProRedeem Hub. Free Gaming Redeem Codes for BGMI & Free Fire.</p>
+    </div>
+  </footer>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
